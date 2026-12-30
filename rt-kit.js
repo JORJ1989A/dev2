@@ -68,7 +68,7 @@ G.KB = KB;
 
 /* ---------------- the kit: name, group, build */
 const A = {}; G.ASSETS = A; const GROUPS = G.GROUPS = ['Shapes', 'Platforms', 'Nature', 'Buildings', 'City', 'Racing', 'Farm', 'Arena', 'Pickups', 'Characters', 'Vehicles', 'Lights and effects', 'Zones'];
-const def = (id, name, group, build, o = {}) => { A[id] = { id, name, group, build, ...o }; };
+const def = (id, name, group, build, o = {}) => { A[id] = { id, name, group, build, src: G.KIT, ...o }; };
 const T1 = { tint: true };
 
 /* Shapes: scale these freely, the textures keep their real size */
@@ -237,9 +237,10 @@ zone('goal', 'Finish zone', '#3fa65a', [{ t: 'goal' }]); zone('checkpoint', 'Che
 def('waypoint', 'Point marker', 'Zones', k => k.add(S.lathe([[0, 0], [.22, .6], [0, .8]], 4, true), 'gloss', '#b45ad8', {}), { ghost: 1 });
 
 G.kit = { def, S, C, human, hairCap, sword, HU, wheel, wheels, archs, windowAt, door, gable, trunk, crown, island, pick, zone, T1, PI };
-const cache = {}; G.geo = (id, lod = 0) => { const key = id + (lod ? '~' : ''); if (cache[key]) return cache[key]; const a = A[id] || A.box; let h = 7; for (const c of id) h = h * 31 + c.charCodeAt(0) | 0; const k = new KB(Math.abs(h) % 9999 + 1); k.lod = lod; a.build(k); return cache[key] = k.done(); };
+const cache = {}; G.hasGeo = id => !!cache[id]; G.dropGeo = id => { const k = cache[id]; if (k) { for (const n of k.nodes) n.geo.dispose(); delete cache[id]; } };
+G.GREEN = G.GREEN || new Set(['Nature']); G.BUILT = new Set(['Buildings', 'Houses', 'Building parts']); G.geo = (id, lod = 0) => { const key = id + (lod ? '~' : ''); if (cache[key]) return cache[key]; const a = A[id] || A.box; let h = 7; for (const c of id) h = h * 31 + c.charCodeAt(0) | 0; const k = new KB(Math.abs(h) % 9999 + 1); k.lod = lod; a.build(k); return cache[key] = k.done(); };
 /* trees and bushes with many leaves get a lighter far version */
-G.hasLod = id => { const a = A[id]; if (!a || a.group !== 'Nature') return false; const g = G.geo(id); return g.nodes[0].geo.index.count > 9000; };
+G.hasLod = id => { const a = A[id]; if (!a || !G.GREEN.has(a.group)) return false; const g = G.geo(id); return g.nodes[0].geo.index.count > 9000; };
 
 /* ---------------- joints in motion: shared by every human, slime, drone, bird and quad */
 G.pose = (n, rig, s, dt) => {
