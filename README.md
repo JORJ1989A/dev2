@@ -6,7 +6,11 @@ A 3D game maker that runs in the browser and draws at up to 3840 × 2160. Place 
 
 ## What is in it
 
-2,615 models, 54 materials, 12 skies, 49 abilities, 27 rule events and 24 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
+2,942 models, 54 materials, 12 skies, 49 abilities, 27 rule events and 24 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
+
+## Colors, textures and variants
+
+Pick any model, character, enemy or vehicle, then change the color or texture of any part, or of the whole thing at once. Save the result as a variant with its own name. Variants show up in the library under My variants, work as enemies in spawners and rules, and go along in every export.
 
 ## Controllers
 

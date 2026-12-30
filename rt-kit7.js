@@ -5,7 +5,7 @@
 const T = THREE, G = window.GDS, { D2R } = G, { def, S, HU } = G.kit, { o, tn, rep, two, fam, mul, mix, eyes } = G.kit3, { person } = G.kit5, { scaled } = G.kit6, PI = Math.PI, cos = Math.cos, sin = Math.sin;
 G.GROUPS.push('Monsters'); const L = (p, n = 26, h) => S.lathe(p, n, h), BK = '#17171c';
 /* ---------------- two-legged */
-const mon = (id, n, d, e = {}) => def('mn_' + id, n, 'Monsters', k => person(k, d), { ...HU, enemy: 1, ...(d.r && /sword|axe|bat|trident|scythe/.test(d.r[0]) ? { sword: 1 } : {}), ...e });
+const mon = (id, n, d, e = {}) => def('mn_' + id, n, 'Monsters', k => person(k, d), { ...HU, enemy: 1, ...(d.r && /sword|axe|bat|trident|scythe/.test(d.r[0]) ? { sword: 1 } : {}), ...(d.r && /staff|bow|blaster/.test(d.r[0]) ? { ranged: 1 } : {}), ...e });
 const horns = (c, l = 1) => k => two(s => k.add(S.taper([[s * .14, .44, .06], [s * .25 * l, .56, .06], [s * .22 * l, .72 * (l * .3 + .7), .1]], .045, .01, 9), 'plain', c)), tusk = k => two(s => k.add(S.cone(.02, .1, 7), 'plain', '#fffaf0', o([s * .07, .16, .22], [-14, 0, 0]))), bigEar = (c, l = .34) => k => two(s => k.add(S.cone(.07, l, 9), 'matte', c, o([s * .32, .28, -.02], [0, 0, -s * 72])));
 const both = (...f) => k => f.forEach(q => q(k));
 mon('orc', 'Orc', { s: '#6a8a3a', t: '#5a4030', l: '#3a2c22', w: 1.22, hr: 'mohawk', hc: '#1c1a18', eye: '#ff5a2a', head: both(tusk, bigEar('#6a8a3a', .22)), body: [['fur', '#5a4a3a']], r: ['axe'] });
