@@ -6,7 +6,7 @@ A 3D game maker that runs in the browser and draws at up to 3840 × 2160. Place 
 
 ## What is in it
 
-2,349 models, 54 materials, 12 skies, 49 abilities, 27 rule events and 24 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
+2,615 models, 54 materials, 12 skies, 49 abilities, 27 rule events and 24 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
 
 ## Controllers
 
