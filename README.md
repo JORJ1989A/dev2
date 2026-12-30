@@ -6,11 +6,15 @@ A 3D game maker that runs in the browser and draws at up to 3840 × 2160. Place 
 
 ## What is in it
 
-2,942 models, 54 materials, 12 skies, 49 abilities, 27 rule events and 24 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
+2,942 models, 54 materials, 12 skies, 49 abilities, 29 rule events and 150 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
 
 ## Colors, textures and variants
 
 Pick any model, character, enemy or vehicle, then change the color or texture of any part, or of the whole thing at once. Save the result as a variant with its own name. Variants show up in the library under My variants, work as enemies in spawners and rules, and go along in every export.
+
+## Rules
+
+A rule says when something happens and what to do about it. Actions are grouped by subject: the player, objects, enemies, camera and screen, lights and effects, weather, time, sound, counters and switches. Any action can wait a few seconds first, or happen only some of the time.
 
 ## Controllers
 
@@ -36,7 +40,7 @@ To try it on your own computer, run `python3 -m http.server` in this folder and 
 ## Files
 
 - `editor.js`, `studio.css`: the studio itself
-- `rt-core.js`, `rt-world.js`, `rt-game.js`, `rt-game2.js`: the engine, shared by the studio and every exported game
+- `rt-core.js`, `rt-world.js`, `rt-game.js`, `rt-game2.js`, `rt-acts.js`: the engine, shared by the studio and every exported game
 - `rt-kit.js`, `rt-kit2.js` and up: the models. An exported game carries only the model files it uses
 - `starters.js`, `starters2.js`: the eight sample games
 - `maps.js`: the eight ready-made maps

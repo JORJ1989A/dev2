@@ -54,7 +54,7 @@ dialog{border:0;border-radius:16px;background:var(--pn);color:var(--ink);padding
 @media(max-width:620px){#bUndo,#bRedo{width:32px}.seg button{padding:0 8px}.tx{padding:0 9px}#bPhoto,#bShare{display:none}.play{padding:0 12px}.proj{max-width:150px}.proj span{display:none}#bar{flex-wrap:wrap;row-gap:5px}#bar>*{flex:none}.sp{flex:1!important}#bRes{display:none}#tools{order:9;flex:1 0 100%!important}#tools button{flex:1;justify-content:center;padding:0}.playing #bRes{display:flex}#left{flex-basis:46%}.ex>div{grid-template-columns:1fr}.ex .go{grid-column:1;grid-row:auto}.playing .proj{display:none}.playing .sp{display:block}}
 @media(pointer:coarse){input,select,textarea{font-size:16px!important}.ic{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.ab.rule .f{grid-template-columns:1fr;gap:2px;min-height:0}.ab.rule header{margin-bottom:0}.ab.rule header+.f>span{display:none}
+.ab.rule .more{margin-top:4px}.ab.rule .more summary{cursor:pointer;font-size:12px;color:var(--mut,inherit);opacity:.8;padding:4px 0;min-height:24px}.ab.rule .f{grid-template-columns:1fr;gap:2px;min-height:0}.ab.rule header{margin-bottom:0}.ab.rule header+.f>span{display:none}
 claude-share:not(:defined){display:none}
 
 .row.lv{grid-template-columns:minmax(0,1fr) auto}.kd{display:inline-block;min-width:58px;color:var(--mut);font-size:13px}.chk{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--fd);border-radius:8px;margin-bottom:4px}.chk span{flex:1}.chk b{flex:none;color:var(--mut)}.chk.bad b{color:var(--ac)}#bRec.on{background:var(--ac);color:#fff}
