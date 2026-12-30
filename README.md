@@ -6,11 +6,19 @@ A 3D game maker that runs in the browser and draws at up to 3840 × 2160. Place 
 
 ## What is in it
 
-2,942 models, 54 materials, 12 skies, 49 abilities, 29 rule events and 150 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
+3,142 models, 54 materials, 62 skies, 49 abilities, 29 rule events and 150 rule actions, 10 ways to play, 8 sample games and 8 ready-made maps. Games can have several levels.
 
 ## Colors, textures and variants
 
 Pick any model, character, enemy or vehicle, then change the color or texture of any part, or of the whole thing at once. Save the result as a variant with its own name. Variants show up in the library under My variants, work as enemies in spawners and rules, and go along in every export.
+
+## Blank maps, land and skies
+
+Start with a blank map of any of 40 kinds of ground, from savanna to the Moon: flat, hilly, an island in the sea, or floating in the sky. There are 200 land pieces to build with, five shapes for each kind of ground, and 62 skies with moons, planets, northern lights, nebulas and rainbows. Moons, planets and lights also show in web and Godot exports.
+
+## Level generator
+
+Makes a platform level from a number, by one of 15 methods: a random walk, a rhythm pattern, a spiral tower, a maze, caves grown from dots, rooms cut from a block, tiles that must fit their neighbors, a level bred over 60 generations, and more. Pick the theme, length and difficulty, or roll at random. It measures every jump against what the player can do. The same number always makes the same level.
 
 ## Rules
 

@@ -74,7 +74,7 @@ G.exportModels = async (world, p, o, say) => {
 
 /* ---------------- the game as one web page */
 /* a finished game carries only the model files it needs */
-const srcs = p => { const K = new Set(G.assetsUsed(p).map(id => G.ASSETS[id]?.src).filter(Boolean)); if (K.size) K.add('rt-kit3.js'); if (K.has('rt-kit7.js')) { K.add('rt-kit5.js'); K.add('rt-kit6.js'); } return ['vendor/engine-libs.min.js', 'rt-core.js', 'rt-kit.js', 'rt-kit2.js', ...[...K].sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6))), 'rt-world.js', 'rt-game.js', 'rt-game2.js', 'rt-acts.js']; }; const code = {}; const get = async f => code[f] || (code[f] = await (async () => { const r = await fetch(f); if (!r.ok) throw new Error('the game engine could not be read'); return r.text(); })());
+const srcs = p => { const K = new Set(G.assetsUsed(p).map(id => G.ASSETS[id]?.src).filter(Boolean)); if (K.size) K.add('rt-kit3.js'); if (K.has('rt-kit7.js')) { K.add('rt-kit5.js'); K.add('rt-kit6.js'); } return ['vendor/engine-libs.min.js', 'rt-core.js', 'rt-kit.js', 'rt-kit2.js', 'skies.js', ...[...K].sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6))), 'rt-world.js', 'rt-game.js', 'rt-game2.js', 'rt-acts.js']; }; const code = {}; const get = async f => code[f] || (code[f] = await (async () => { const r = await fetch(f); if (!r.ok) throw new Error('the game engine could not be read'); return r.text(); })());
 const E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); const safe = p => JSON.stringify(p).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, '');
 const page = (p, head, body) => `<!DOCTYPE html>
 <html lang="en">
